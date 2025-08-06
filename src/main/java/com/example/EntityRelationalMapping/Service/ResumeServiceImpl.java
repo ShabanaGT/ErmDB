@@ -29,4 +29,9 @@ public class ResumeServiceImpl implements ResumeService{
 
     }
 
+    @Override
+    public Resume getResume(int id) {
+    return resumeRepo.findById(id).orElse(null);
+    }
+
 }

@@ -2,19 +2,18 @@ package com.example.EntityRelationalMapping.Models;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 
 @Entity
 public class Resume {
-    @Id
-    @GeneratedValue(strategy= GenerationType.AUTO)
-    public int resId;
+    public Resume(int resId, String content, User user) {
+        this.resId = resId;
+        this.content = content;
+        this.user = user;
+    }
 
-    public String content;
     public int getResId() {
         return resId;
     }
@@ -31,27 +30,33 @@ public class Resume {
         this.content = content;
     }
 
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int resId;
 
     public Resume() {
     }
 
-    public Resume(int resId, String content, User user) {
-        this.resId = resId;
-        this.content = content;
-        this.user = user;
-    }
+    private String content;
 
-    @OneToOne
-    @JoinColumn(name="userId",nullable=false)
-    @JsonIgnore
-    public User user;
-
-    public void  setUser(User userObj){
-        this.user=userObj;
-    }
-    public User getUser(){
-      return user;
-    }
+//    @OneToOne
+//    @JsonBackReference
+//    @JsonIgnore
+//    //@JsonIgnoreProperties("user")
+//    @JoinColumn(name = "user_id")
+//    private User user;
+@OneToOne
+@JoinColumn(name = "user_id")
+@JsonBackReference
+private User user;
 
 
 }
